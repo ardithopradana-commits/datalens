@@ -1,58 +1,37 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DataLens — Sistem Informasi Manajemen, Analisis, dan Visualisasi Dataset
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**DataLens** adalah aplikasi web *full-stack* berbasis Laravel dan MySQL yang menyatukan seluruh alur kerja *Exploratory Data Analysis* (EDA) ringan dalam satu ekosistem terintegrasi: unggah dataset CSV, audit kualitas data otomatis, pembersihan data (*data cleaning*), analisis statistik interaktif, hingga ekspor laporan PDF siap cetak.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+* **Automated Data Profiling & Quality Scoring**
+  Mendeteksi tipe variabel (*Numeric* vs *Categorical*) secara otomatis saat CSV diunggah dan menilai kelayakan dataset menggunakan formula terukur:
+  $$\text{Score} = (0.4 \times \text{Completeness}) + (0.3 \times \text{Uniqueness}) + (0.3 \times \text{Validity})$$
+* **Non-Destructive Data Cleaning**
+  Menghapus baris kosong total, membuang baris duplikat identik, serta mengisi *missing values* menggunakan **Median** (variabel numerik) dan **Modus** (variabel kategorikal) dengan menghasilkan file CSV bersih baru tanpa merusak file asli.
+* **Statistical Analysis & Interactive Visualization (Chart.js)**
+  * **Descriptive Analysis:** Ringkasan lima serangkai (Min, Q1, Median, Q3, Max), Mean, Standar Deviasi, serta deteksi nilai ekstrem (*outlier*) otomatis menggunakan metode **IQR**.
+  * **Bivariate & Correlation Analysis:** Regresi linear sederhana ($R^2$), korelasi Pearson ($r$) & Spearman ($\rho$), serta *Correlation Matrix Heatmap*.
+  * **Side-by-Side Comparison:** Membandingkan metrik statistik dan visualisasi antar-eksperimen analisis secara berdampingan.
+* **One-Click PDF Reporting (DomPDF)**
+  Mengonversi grafik Chart.js sisi klien menjadi gambar *base64 PNG* sehingga dapat dicetak ke dalam dokumen laporan PDF A4 beserta tabel metrik dan catatan interpretasi analis.
+* **Role-Based Access Control (RBAC) & Audit Trail**
+  Menjamin isolasi dataset antar-pengguna reguler (`user`) serta menyediakan modul *System Activity Logs* (`activity_logs`) bagi `admin` untuk memantau seluruh aktivitas sistem.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Arsitektur Database
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sistem dirancang menggunakan 9 tabel inti relasional di MySQL (`users`, `datasets`, `dataset_columns`, `cleaning_reports`, `analyses`, `analysis_metrics`, `visualizations`, `reports`, dan `activity_logs`) dengan relasi *One-to-Many* ($1:N$) serta penghapusan berantai (*cascade delete*) untuk menjaga integritas data.
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* **Backend:** PHP 8.x, Laravel 13
+* **Database:** MySQL
+* **Frontend:** Blade Templating, Bootstrap 5, Chart.js
+* **PDF Generator:** `barryvdh/laravel-dompdf`
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Cara Instalasi Lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Clone repositori ini:
+   ```bash
+   git clone [https://github.com/ardithopradana-commits/datalens.git](https://github.com/ardithopradana-commits/datalens.git)
+   cd datalens

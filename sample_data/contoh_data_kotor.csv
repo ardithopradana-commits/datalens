@@ -1,0 +1,31 @@
+Product_ID,Sale_Date,Sales_Rep,Region,Sales_Amount,Quantity_Sold,Product_Category,Unit_Cost,Unit_Price,Customer_Type,Discount,Payment_Method,Sales_Channel,Region_and_Sales_Rep
+1052,2023-02-03,Bob,North,5053.97,18,Furniture,152.75,267.22,Returning,0.09,Cash,Online,North-Bob
+1093,2023-04-21,Bob,West,4384.02,17,Furniture,3816.39,4209.44,Returning,0.11,Cash,Retail,West-Bob
+1015,2023-09-21,David,South,4631.23,30,Food,261.56,371.4,Returning,0.2,Bank Transfer,Retail,South-David
+1072,2023-08-24,Bob,South,2167.94,39,Clothing,4330.03,4467.75,New,0.02,Credit Card,Retail,South-Bob
+1061,2023-03-24,Charlie,East,3750.2,13,Electronics,637.37,692.71,New,0.08,Credit Card,Online,East-Charlie
+1024,2023-05-12,Alice,,,22,Electronics,410.5,520.0,Returning,0.05,Cash,Online,North-Alice
+1052,2023-02-03,Bob,North,5053.97,18,Furniture,152.75,267.22,Returning,0.09,Cash,Online,North-Bob
+1088,2023-06-18,NA,West,3120.45,NULL,Clothing,215.0,299.9,New,0.15,Bank Transfer,Retail,West-Charlie
+,,,,,,,,,,,,,
+1039,2023-07-09,Eve,East,2890.6,14,Food,145.2,210.5,Returning,0.1,Credit Card,Online,East-Eve
+1044,2023-01-29,David,North,invalid_amt,25,Furniture,512.4,640.0,New,0.12,Cash,Retail,North-David
+1019,2023-10-04,Alice,South,4195.8,19,Electronics,,,Returning,0.07,,Online,South-Alice
+1015,2023-09-21,David,South,4631.23,30,Food,261.56,371.4,Returning,0.2,Bank Transfer,Retail,South-David
+1099,2023-11-15,Charlie,West,48500.0,45,Electronics,980.0,1250.0,Returning,0.05,Bank Transfer,Online,West-Charlie
+1067,2023-02-27,Eve,North,1945.3,11,Clothing,110.25,180.0,New,0.18,Cash,Retail,North-Eve
+1075,2023-03-14,Bob,East,3340.15,twenty,Food,190.0,245.5,Returning,,Credit Card,Online,East-Bob
+,,,,,,,,,,,,,
+1031,2023-04-08,Alice,West,2675.9,16,,130.4,175.0,,0.14,Cash,Retail,West-Alice
+1082,2023-05-30,David,East,5410.75,28,Furniture,620.1,790.0,Returning,0.06,Bank Transfer,Online,East-David
+1061,2023-03-24,Charlie,East,3750.2,13,Electronics,637.37,692.71,New,0.08,Credit Card,Online,East-Charlie
+1095,2023-12-01,Eve,South,52900.0,48,Furniture,1050.0,1320.0,Returning,0.03,Credit Card,Online,South-Eve
+1048,2023-06-25,Bob,North,,21,Clothing,240.0,,New,0.11,Cash,Retail,North-Bob
+1056,2023-07-19,Alice,East,3290.4,20,Food,132.5,168.0,Returning,0.09,Bank Transfer,Online,East-Alice
+1079,2023-08-11,Charlie,North,4120.0,24,Electronics,310.0,415.0,New,0.15,Credit Card,Retail,North-Charlie
+1022,2023-09-03,David,West,2480.85,15,Clothing,125.6,169.9,Returning,0.12,Cash,Online,West-David
+1064,2023-10-17,Eve,South,3890.5,23,Furniture,295.4,385.0,Returning,0.08,Bank Transfer,Retail,South-Eve
+1091,2023-11-08,Alice,North,4760.1,27,Electronics,445.0,560.0,New,0.04,Credit Card,Online,North-Alice
+1035,2023-12-14,Bob,South,2950.25,18,Food,118.0,165.0,Returning,0.16,Cash,Retail,South-Bob
+1086,2023-01-19,Charlie,South,3580.9,22,Clothing,142.8,195.5,New,0.1,Bank Transfer,Online,South-Charlie
+1011,2023-03-07,David,North,4420.6,26,Furniture,355.0,460.0,Returning,0.07,Credit Card,Retail,North-David
